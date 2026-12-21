@@ -1,0 +1,299 @@
+[
+  {
+    "name": "Beasiswa Impian",
+    "skill": "Verifikasi sumber",
+    "summary": "Pengumuman lolos seleksi beredar lebih awal. Benarkah namamu terpilih?",
+    "level": "mudah",
+    "nodes": {
+      "start": {
+        "title": "Selamat, kamu terpilih!",
+        "text": "Pesan dari nomor baru menyatakan kamu lolos Beasiswa Awan. Foto pengirim memuat logo kampus. Di buku panduan, kampus menyebutkan hasil hanya diumumkan di portal mahasiswa.",
+        "actions": [
+          [
+            "Terima kabar itu sebagai keputusan resmi.",
+            false,
+            "retry",
+            "Tindakan perlu ditinjau."
+          ],
+          [
+            "Periksa hasil lewat portal mahasiswa.",
+            true,
+            "check",
+            "Tindakan tepat."
+          ]
+        ],
+        "proof": [
+          [
+            "Panduan menentukan kanal pengumuman.",
+            true
+          ],
+          [
+            "Foto pengirim memuat logo kampus.",
+            false
+          ]
+        ],
+        "why": "Panduan menyebutkan sumber yang bisa kamu periksa sendiri. Logo pada foto profil belum membuktikan identitas pengirim."
+      },
+      "check": {
+        "title": "Dua nama yang mirip",
+        "text": "Kamu membuka portal. Nama penerima sama persis dengan namamu, tetapi nomor pendaftarnya berbeda. Seorang teman mengucapkan selamat.",
+        "actions": [
+          [
+            "Tanyakan perbedaan nomor kepada pengelola resmi.",
+            true,
+            "end",
+            "Tindakan tepat."
+          ],
+          [
+            "Konfirmasi kelulusan berdasarkan nama saja.",
+            false,
+            "end",
+            "Tindakan perlu ditinjau."
+          ]
+        ],
+        "proof": [
+          [
+            "Teman sudah mengucapkan selamat.",
+            false
+          ],
+          [
+            "Nomor pendaftar di portal berbeda.",
+            true
+          ]
+        ],
+        "why": "Nama bisa sama. Cocokkan nomor pendaftaran sebelum menyatakan hasil."
+      },
+      "retry": {
+        "title": "Kabar telanjur tersebar",
+        "text": "Kamu memberi tahu kelompok belajar bahwa kamu lolos. Kemudian kantor kemahasiswaan mengumumkan melalui portal bahwa seleksi belum selesai.",
+        "actions": [
+          [
+            "Pertahankan kabar awal karena datang lebih dulu.",
+            false,
+            "end",
+            "Tindakan perlu ditinjau."
+          ],
+          [
+            "Koreksi pesan di grup dan tunggu hasil resmi.",
+            true,
+            "end",
+            "Tindakan tepat."
+          ]
+        ],
+        "proof": [
+          [
+            "Pesan pribadi diterima lebih dahulu.",
+            false
+          ],
+          [
+            "Portal menyebut seleksi belum selesai.",
+            true
+          ]
+        ],
+        "why": "Status dari pengelola seleksi menunjukkan bahwa hasil akhir belum terbit."
+      },
+      "end": {
+        "title": "Refleksi",
+        "text": "Tinjau pilihan dan bukti yang kamu gunakan."
+      }
+    }
+  },
+  {
+    "name": "Magang Idaman",
+    "skill": "Perlindungan data pribadi",
+    "summary": "Tim rekrutmen meminta dokumen. Tentukan data yang relevan untuk tiap tahap.",
+    "level": "sedang",
+    "nodes": {
+      "start": {
+        "title": "Berkas seleksi",
+        "text": "Kamu diminta membawa CV dan portofolio saat wawancara. Seorang kontak baru juga meminta foto kartu keluarga melalui chat. Panduan resmi hanya mensyaratkan CV dan portofolio pada tahap ini.",
+        "actions": [
+          [
+            "Kirim dokumen yang disyaratkan lewat portal resmi saja.",
+            true,
+            "check",
+            "Tindakan tepat."
+          ],
+          [
+            "Sertakan seluruh dokumen supaya berkas terlihat lengkap.",
+            false,
+            "retry",
+            "Tindakan perlu ditinjau."
+          ]
+        ],
+        "proof": [
+          [
+            "Kontak menyapa dengan nama lengkap.",
+            false
+          ],
+          [
+            "Kartu keluarga tidak tercantum dalam syarat wawancara.",
+            true
+          ]
+        ],
+        "why": "Batasi dokumen sesuai kebutuhan tahap seleksi yang sudah diumumkan."
+      },
+      "check": {
+        "title": "Portofolio kelompok",
+        "text": "Saat meninjau berkas, kamu melihat tabel nomor telepon anggota tim di halaman terakhir. Kamu punya izin membagikan desainnya, tetapi tidak punya izin membagikan data kontak.",
+        "actions": [
+          [
+            "Pakai berkas asli karena desainnya sudah disetujui.",
+            false,
+            "end",
+            "Tindakan perlu ditinjau."
+          ],
+          [
+            "Hapus halaman data kontak sebelum mengunggah.",
+            true,
+            "end",
+            "Tindakan tepat."
+          ]
+        ],
+        "proof": [
+          [
+            "Nomor telepon tidak dibutuhkan untuk menilai desain.",
+            true
+          ],
+          [
+            "Desain disetujui oleh seluruh anggota.",
+            false
+          ]
+        ],
+        "why": "Izin membagikan desain tidak mencakup data kontak orang lain."
+      },
+      "retry": {
+        "title": "Salinan berlebih",
+        "text": "Pada simulasi ini kamu sudah mengirim dokumen tambahan. Unit rekrutmen resmi mengonfirmasi bahwa dokumen itu tidak diperlukan dan menyediakan kanal pelaporan privasi.",
+        "actions": [
+          [
+            "Laporkan kejadian lewat kanal resmi dan minta penghapusan.",
+            true,
+            "end",
+            "Tindakan tepat."
+          ],
+          [
+            "Kirim salinan kedua untuk memastikan dokumen terbaca.",
+            false,
+            "end",
+            "Tindakan perlu ditinjau."
+          ]
+        ],
+        "proof": [
+          [
+            "Berkas pertamamu berukuran kecil.",
+            false
+          ],
+          [
+            "Unit resmi menyatakan dokumen tambahan tidak diperlukan.",
+            true
+          ]
+        ],
+        "why": "Melapor dan meminta penghapusan membantu menindaklanjuti pengiriman berlebih. Penghapusan tetap perlu dikonfirmasi."
+      },
+      "end": {
+        "title": "Refleksi",
+        "text": "Tinjau pilihan dan bukti yang kamu gunakan."
+      }
+    }
+  },
+  {
+    "name": "Pesan dari Kampus",
+    "skill": "Evaluasi informasi",
+    "summary": "Kabar perubahan jadwal ujian menyebar. Cocokkan waktu, kelas, dan sumbernya.",
+    "level": "sedang",
+    "nodes": {
+      "start": {
+        "title": "Pindah ke Jumat?",
+        "text": "Grup kelas ramai membagikan potongan pengumuman berlogo kampus. Judulnya “Ujian dipindahkan ke Jumat”. Tanggal dan kode kelas terpotong.",
+        "actions": [
+          [
+            "Teruskan agar teman lain cepat tahu.",
+            false,
+            "retry",
+            "Tindakan perlu ditinjau."
+          ],
+          [
+            "Cek surat lengkap dan jadwal kelasmu.",
+            true,
+            "check",
+            "Tindakan tepat."
+          ]
+        ],
+        "proof": [
+          [
+            "Pesan sudah diteruskan banyak orang.",
+            false
+          ],
+          [
+            "Potongan surat tidak memuat tanggal dan kelas.",
+            true
+          ]
+        ],
+        "why": "Tanggal serta kelas menentukan apakah pengumuman itu berlaku bagi penerima."
+      },
+      "check": {
+        "title": "Kelas yang berbeda",
+        "text": "Surat lengkap memang terbit hari ini. Perubahan hanya berlaku untuk kelas B. Kamu di kelas A dan jadwal resmi kelas A masih seperti semula.",
+        "actions": [
+          [
+            "Ikuti jadwal kelas A dan jelaskan cakupan surat.",
+            true,
+            "end",
+            "Tindakan tepat."
+          ],
+          [
+            "Ikuti jadwal baru kelas B karena suratnya lebih baru.",
+            false,
+            "end",
+            "Tindakan perlu ditinjau."
+          ]
+        ],
+        "proof": [
+          [
+            "Surat hanya menyebut kelas B.",
+            true
+          ],
+          [
+            "Surat diterbitkan hari ini.",
+            false
+          ]
+        ],
+        "why": "Tanggal baru tidak mengubah cakupan surat yang khusus untuk kelas B."
+      },
+      "retry": {
+        "title": "Koreksi di grup",
+        "text": "Kamu sudah meneruskan kabar. Ketua kelas mengirim surat utuh dari arsip semester lalu. Dua teman mengatakan mereka akan melewatkan ujian besok karena pesanmu.",
+        "actions": [
+          [
+            "Hapus pesan lama tanpa menjelaskan alasannya.",
+            false,
+            "end",
+            "Tindakan perlu ditinjau."
+          ],
+          [
+            "Kirim koreksi dan rujuk jadwal semester berjalan.",
+            true,
+            "end",
+            "Tindakan tepat."
+          ]
+        ],
+        "proof": [
+          [
+            "Dua teman sudah membuat rencana berdasarkan kabar lama.",
+            true
+          ],
+          [
+            "Logo kampus pada arsip masih sama.",
+            false
+          ]
+        ],
+        "why": "Teman sudah membaca pesan pertama. Koreksi terbuka membantu mereka memperbarui keputusan."
+      },
+      "end": {
+        "title": "Refleksi",
+        "text": "Tinjau pilihan dan bukti yang kamu gunakan."
+      }
+    }
+  }
+]
