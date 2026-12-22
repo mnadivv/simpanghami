@@ -27,5 +27,6 @@
 </header>
 <main>@yield('content')</main>
 <footer><div class="wrap bar"><strong>SIMPANGHAMI</strong><span>Latihan literasi digital untuk mahasiswa</span><a href="#atas">Kembali ke atas ↑</a></div></footer>
+@include('simpanghami.partials.cursor')
 </body>
 </html>

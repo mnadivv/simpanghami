@@ -1,0 +1,12 @@
+.cursor{position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;overflow:visible;pointer-events:none;max-width:none;max-height:none;--cc:#08765c;--cc-soft:rgba(8,118,92,.12);--cc-border:rgba(8,118,92,.7);--cc-glow:rgba(8,118,92,.16)}
+.cursor:not(:popover-open){display:none}
+.cursor>*{position:fixed;top:0;left:0;translate:-50% -50%;will-change:transform}
+.cursor-glow{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--cc-glow) 0%,transparent 70%);filter:blur(4px);opacity:0;transition:opacity .25s ease}
+.cursor-ring{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--cc-border);background:var(--cc-soft);opacity:0;transition:opacity .2s ease,width .3s cubic-bezier(.22,.9,.28,1),height .3s cubic-bezier(.22,.9,.28,1),border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+.cursor-dot{width:7px;height:7px;border-radius:50%;background:var(--cc);box-shadow:0 0 0 3px var(--cc-soft),0 0 12px var(--cc);opacity:0;transition:opacity .2s ease,width .2s ease,height .2s ease,background-color .2s ease,box-shadow .2s ease}
+.cursor.is-visible .cursor-glow,.cursor.is-visible .cursor-ring,.cursor.is-visible .cursor-dot{opacity:1}
+.cursor.is-hot .cursor-ring{width:44px;height:44px;border-width:1px;box-shadow:0 0 18px var(--cc-glow)}
+.cursor.is-down .cursor-ring{width:24px;height:24px;border-width:2px}
+.cursor.is-down .cursor-dot{width:10px;height:10px}
+@media (hover:none),(pointer:coarse){.cursor{display:none!important}}
+body.cursor-ready,body.cursor-ready *,body.cursor-ready *::before,body.cursor-ready *::after{cursor:none}
