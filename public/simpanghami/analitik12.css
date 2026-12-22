@@ -1,0 +1,36 @@
+@font-face{font-family:DM;src:url(DMSans_400Regular.ttf)}
+@font-face{font-family:DM;src:url(DMSans_700Bold.ttf);font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;color:#083f39;background:#f3f7f4;font:16px/1.5 DM,system-ui,sans-serif}
+main,header{width:min(1080px,92%);margin:auto}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;padding:22px 0}
+header img{max-width:44%;height:38px;object-fit:contain}
+a,button{color:inherit;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline}
+section,article{background:white;border:1px solid #d8e7df;border-radius:22px;padding:clamp(18px,3vw,32px);min-width:0}
+.hero{background:radial-gradient(circle at 96% 130%,#26785d,transparent 55%),#083f39;color:white;border:none}
+small{letter-spacing:.12em;font-weight:700;color:#18725d;font-size:12px}
+.hero small{color:#d2f971}
+h1,h2,strong{line-height:1.12;letter-spacing:-.035em;margin:10px 0}
+h1{font-size:clamp(29px,5vw,54px)}
+h2{font-size:25px}
+p,footer{color:#48645e;font-size:.94rem;margin:10px 0 0}
+.hero p{color:#e0efe9}
+nav{margin-top:24px}
+nav a,button{border:1px solid #94bbad;background:transparent;padding:10px 17px;border-radius:30px;font-size:14px}
+nav button{margin-left:auto}
+nav a[aria-current],nav a:hover,button:hover{background:#d2f971;color:#083f39;border-color:#d2f971;text-decoration:none}
+.metrics,.split{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.split{grid-template-columns:repeat(2,1fr)}
+strong{display:block;font-size:38px}
+label{display:block;margin-top:16px}
+label b{float:right}
+progress{display:block;width:100%;height:13px;margin-top:6px;accent-color:#1b856a}
+.tip{border-radius:14px;background:#eff9e3;padding:15px;color:#083f39;margin:20px 0 10px}
+details{border-top:1px solid #d8e7df;margin-top:16px}
+summary{cursor:pointer;font-weight:700;padding:16px 0 4px;overflow-wrap:anywhere}
+summary b{float:right;color:#10634a}
+footer{text-align:center;padding:20px 0}
+@media(max-width:720px){.metrics,.split{grid-template-columns:1fr;gap:10px}article strong{float:right;margin:0;font-size:27px}nav button{margin-left:0}summary b{display:block;float:none}header a{font-size:14px}}
+@media print{header a,nav{display:none}body,.hero{background:white;color:#083f39;font-size:11pt}.hero p,.hero small{color:#083f39}section,article{padding:10px;break-inside:avoid}.metrics{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}strong{font-size:22px}p{font-size:10pt}}

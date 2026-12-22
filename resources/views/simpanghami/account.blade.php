@@ -1,5 +1,6 @@
 @extends('simpanghami.frame')
 @section('title', $register ? 'Daftar' : 'Masuk')
+@section('pageclass', 'account-page')
 @section('content')
 <div class="wrap account"><div class="panel">
 <small>LITERASI DIGITAL</small>
@@ -17,7 +18,7 @@
     <label for="email">Email</label>
     <input required type="email" id="email" autocomplete="email" name="email" value="{{ old('email') }}" maxlength="255">
     <label for="password">Kata sandi</label>
-    <input required type="password" name="password" id="password" autocomplete="{{ $register ? 'new-password' : 'current-password' }}" placeholder="{{ $register ? 'Minimal 12 karakter' : 'Masukkan kata sandi' }}">
+    <div class="password-field"><input required type="password" name="password" id="password" autocomplete="{{ $register ? 'new-password' : 'current-password' }}" placeholder="{{ $register ? 'Minimal 12 karakter' : 'Masukkan kata sandi' }}"><button type="button" class="password-toggle" data-toggle-password aria-controls="password" aria-pressed="false" hidden>Tampilkan</button></div>
     @if ($register)
         <label for="confirmation">Ulangi kata sandi</label>
         <input required type="password" name="password_confirmation" autocomplete="new-password" id="confirmation">
@@ -31,5 +32,5 @@
         Belum punya akun? <a href="{{ route('register') }}">Daftar</a>
     @endif
 </div>
-</div><div class="companion"><img src="{{ asset('simpanghami/hero.svg') }}" alt=""><h2>Pahami sebelum memilih.</h2><a class="learn" href="{{ url('/') }}#misi">Coba simulasi mini ↗</a></div></div>
+</div><div class="companion"><img src="{{ asset('simpanghami/hero.svg') }}" alt=""><h2>Pahami sebelum memilih.</h2><p>Mulai dengan kasus kampus yang dekat dengan keseharianmu, lalu lihat perkembanganmu.</p><a class="learn" href="{{ url('/') }}#misi">Coba simulasi mini ↗</a></div></div>
 @endsection

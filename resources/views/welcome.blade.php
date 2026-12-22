@@ -1,17 +1,19 @@
 @extends('simpanghami.frame')
 @section('title', 'Pahami sebelum memilih')
+@section('pageclass', 'landing-page')
 @section('content')
 <div class="wrap hero">
 <div>
 <span class="badge"><i></i> Simulasi literasi digital</span>
 <h1>Pahami <br>sebelum<br><em>memilih.<svg viewBox="0 0 330 23" aria-hidden="true"><path d="M4 18 Q135 -5 322 10 Q324 11 310 13 Q152 9 8 22Z" fill="#abd94b"/></svg></em></h1>
 <p>Pesan beasiswa, tawaran magang, hingga pengumuman kampus. Latih caramu membaca situasi sebelum mengambil keputusan.</p>
-<div class="actions"><button class="pill large" data-play="0">Coba simulasi <span>→</span></button><a href="#cara" class="learn">Cara belajar ↓</a></div>
+<div class="actions"><button class="pill large" data-play="0">Coba simulasi <span>→</span></button><a href="{{ auth()->check() ? route('dashboard') : route('register') }}" class="learn">{{ auth()->check() ? 'Masuk ke dasbor' : 'Mulai belajar' }} ↗</a></div>
+<div class="hero-proof"><span>✓ Kasus kehidupan kampus</span><span>✓ Belajar sesuai ritmemu</span></div>
 </div>
 <button class="figure" type="button" aria-label="Buka simulasi Beasiswa Impian bersama maskot Simpanghami" data-play="0"><img src="{{ asset('simpanghami/hero.svg') }}" alt="" width="620" height="540"><span>Klik aku untuk mulai!</span></button>
 </div>
 <section id="misi" class="wrap block">
-<div class="sectionhead"><div><small>01 &nbsp; / &nbsp; SIMULASI MINI</small><h2>Pilih tantanganmu.</h2></div><p>Tanpa login • Hasil tidak disimpan</p></div>
+<div class="sectionhead"><div><small>Simulasi mini</small><h2>Pilih tantanganmu.</h2></div><p>Tanpa login • Hasil tidak disimpan</p></div>
 <div class="cards">
 <button class="card mint" data-play="0">
 <svg viewBox="0 0 290 150" aria-hidden="true">
@@ -35,8 +37,12 @@
 </div>
 <noscript>Aktifkan JavaScript untuk membuka simulasi mini.</noscript>
 </section>
+<section class="wrap literacy-strip" aria-label="Kompetensi pembelajaran">
+<div><small>Yang akan kamu latih</small><h2>Lima keterampilan digital.</h2></div>
+<ul><li>Verifikasi sumber</li><li>Identifikasi manipulasi</li><li>Perlindungan data pribadi</li><li>Evaluasi informasi</li><li>Pengambilan keputusan</li></ul>
+</section>
 <section id="cara" class="wrap block guide">
-<small>02 &nbsp; / &nbsp; CARA BELAJAR</small><h2>Satu pilihan, cerita berbeda.</h2>
+<small>Cara belajar</small><h2>Satu pilihan, cerita berbeda.</h2>
 <div class="cards">
 <div><b>01</b><h3>Tentukan tindakan</h3><p>Pilih responsmu. Setiap keputusan membuka kelanjutan cerita yang berbeda.</p></div>
 <div><b>02</b><h3>Temukan bukti</h3><p>Bandingkan informasi yang muncul dan tandai bukti terkuat untuk mendukung keputusanmu.</p></div>
@@ -44,12 +50,13 @@
 </div>
 </section>
 <section id="faq" class="wrap block faq">
-<div><small>03 &nbsp; / &nbsp; FAQ</small><h2>Masih penasaran?</h2></div>
+<div><small>FAQ</small><h2>Masih penasaran?</h2></div>
 <div>
 <details><summary>Apakah kasusnya nyata?</summary><p>Semua pesan dan organisasi dalam simulasi ini fiktif. Kamu cukup memilih opsi yang tersedia, tanpa mengirim data pribadi.</p></details>
 <details><summary>Bagaimana skor dihitung?</summary><p>Tindakan yang tepat dan bukti yang relevan masing-masing bernilai satu poin. Keyakinan membantu refleksi dan tidak mengubah skor.</p></details>
 <details><summary>Apakah hasilnya masuk ke dasbor?</summary><p>Simulasi mini di halaman ini bisa dicoba siapa saja. Jawaban tidak disimpan dan tidak memengaruhi nilai akunmu.</p></details>
 </div>
 </section>
+<section class="wrap enrollment"><div><small>Belajar lebih dalam</small><h2>Kenali caramu mengambil keputusan.</h2><p>Mulai pre-test, selesaikan misi, lalu bandingkan hasil pembelajaranmu.</p></div><a class="pill bright" href="{{ auth()->check() ? route('dashboard') : route('register') }}">Mulai perjalanan →</a></section>
 <dialog id="demo" aria-labelledby="case"><div class="dialoghead"><small id="case"></small><button class="close" aria-label="Tutup simulasi">×</button></div><div class="meter"><div></div></div><div id="content"></div></dialog>
 @endsection

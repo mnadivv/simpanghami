@@ -1,0 +1,24 @@
+body{background:#f5f7f1;color:#123c34}
+.admin-header{padding:17px 0;min-height:72px;gap:15px;align-items:center}
+.admin-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.04em}
+.admin-brand img{width:39px;height:39px;object-fit:contain}
+.admin-header nav{gap:6px;flex-wrap:wrap}
+.admin-header nav a{padding:9px 14px;border-radius:12px;color:#486459;font-size:14px;border:none}
+.admin-header nav a[aria-current=page]{color:#123c34;background:#e4efd9}
+.admin-header nav a:hover{background:#e4efd9;color:#123c34;text-decoration:none}
+main .hero{border-radius:26px;background:radial-gradient(ellipse at 100% 120%,#357b5c,transparent 60%),#123e35;padding:clamp(24px,4vw,48px)}
+main h1{font-size:clamp(32px,4.6vw,48px);letter-spacing:-.055em}
+main section:not(.hero),main article{border-radius:19px;box-shadow:0 16px 44px #1642370a}
+main .metrics article strong{color:#123c34}
+main .tabs{background:#fff;border:1px solid #d9e8df;border-radius:18px;padding:8px}
+main .tabs a{border:none;border-radius:12px;flex:1;text-align:center}
+main .tabs a[aria-current=page]{background:#123c34}
+main .tabs a:hover{background:#e7f3db;color:#123c34}
+main .entry{transition:background .2s;border-radius:10px;padding:16px 12px}
+main .entry small{letter-spacing:0;font-size:12px}
+main .search input[type=search],main textarea{background:#f9fbf7}
+main .search input:focus,main textarea:focus{background:#fff}
+main .preview{background:#edf4e7}
+main .preview p{background:white;padding:14px;border-radius:12px;border:1px solid #d8e7d4}
+@media(max-width:700px){.admin-header{flex-direction:column;align-items:flex-start}.admin-header nav{width:100%;gap:3px}.admin-header nav a{flex:1;text-align:center;padding:9px;font-size:13px}.admin-brand{font-size:16px}main .tabs a{flex:1 1 calc(33.33% - 8px)}main .metrics article strong{float:none;margin:4px 0}main .search input[type=search]{flex-basis:100%}main textarea,main .search input[type=search]{font-size:16px}}
+@media print{.admin-header nav{display:none}main .hero{background:white;color:#123c34}main .hero p,main .hero small{color:#123c34}main section,main article{box-shadow:none}}

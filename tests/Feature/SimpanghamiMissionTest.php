@@ -4,12 +4,12 @@ namespace Tests\Feature;
 
 use App\Models\{Mission, User};
 use Database\Seeders\{SimpanghamiCompetencySeeder, SimpanghamiMissionSeeder};
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class SimpanghamiMissionTest extends TestCase
 {
-    use DatabaseTransactions;
+    use RefreshDatabase;
 
     public function test_branch_score_resume_and_access(): void
     {

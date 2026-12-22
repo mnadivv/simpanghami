@@ -8,3 +8,11 @@ Route::get('/', function () {
 });
 
 require __DIR__.'/simpanghami.php';
+// SIMPANGHAMI Tahap 11
+require_once __DIR__.'/tantangan11.php';
+
+// SIMPANGHAMI Tahap 12
+require_once __DIR__.'/analitik12.php';
+
+// SIMPANGHAMI Tahap 13
+require_once __DIR__.'/konten13.php';

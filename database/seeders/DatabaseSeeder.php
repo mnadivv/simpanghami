@@ -2,24 +2,28 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        DB::transaction(function () {
+            $this->call(SimpanghamiCompetencySeeder::class);
+            if (DB::table('missions')->exists()) {
+                $this->command?->warn('Misi sudah ada. Konten yang tersimpan dipertahankan.');
+            } else {
+                $this->call(SimpanghamiMissionSeeder::class);
+            }
+            if (DB::table('questions')->exists()) {
+                $this->command?->warn('Soal sudah ada. Konten yang tersimpan dipertahankan.');
+            } else {
+                $this->call(SimpanghamiAssessmentSeeder::class);
+            }
+        });
     }
 }

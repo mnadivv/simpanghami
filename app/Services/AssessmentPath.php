@@ -29,12 +29,15 @@ class AssessmentPath
 
     public function pending(User $user, string $type): array
     {
-        $source = json_decode(file_get_contents(database_path('seeders/asesmen08.json')), true, 512, JSON_THROW_ON_ERROR);
-        $texts = collect($source)->flatten(1)->filter(fn ($item) => $item[0] === $type)
-            ->map(fn ($item) => $item[1])->values();
-        $items = Question::where('type', $type)->whereIn('question_text', $texts->all())
+        // Paket tetap berdasarkan tipe dan kompetensi, sehingga koreksi redaksi oleh admin
+        // tidak mengeluarkan soal dari asesmen. ID soal dan kunci tetap dipertahankan.
+        $items = Question::where('type', $type)
             ->with('questionOptions')->orderBy('id')->get();
-        if ($items->count() !== 10 || $items->pluck('question_text')->unique()->count() !== 10) {
+        $groups = $items->groupBy('competency_id');
+        if ($items->count() !== 10 || $groups->count() !== 5 ||
+            $groups->contains(fn ($group) => $group->count() !== 2) ||
+            $items->contains(fn ($q) => $q->questionOptions->count() !== 3 ||
+                $q->questionOptions->where('is_correct', true)->count() !== 1)) {
             return [null, 0];
         }
         $test = $user->assessmentAttempts()->where('type', $type)->latest('id')->first();
