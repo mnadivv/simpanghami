@@ -1,27 +1,34 @@
 @extends('simpanghami.frame')
 @section('title', 'Dasbor')
+@section('pageclass', 'admin-home')
 @section('content')
-<div class="wrap account"><div class="panel">
-<small>{{ $admin ? 'DASBOR ADMIN' : 'DASBOR MAHASISWA' }}</small>
-<h1>Halo, {{ auth()->user()->name }}!</h1>
-@if ($admin)
-    <p>Ringkasan data platform</p>
-    <dl>
-        <dt>Mahasiswa</dt><dd>{{ \App\Models\User::where('role', 'mahasiswa')->count() }}</dd>
-        <dt>Kompetensi</dt><dd>{{ \App\Models\Competency::count() }}</dd>
-        <dt>Misi aktif</dt><dd>{{ \App\Models\Mission::where('is_active', true)->count() }}</dd>
-    </dl>
-@else
-    <p>Ringkasan belajarmu</p>
-    <dl>
-        <dt>Simulasi selesai</dt><dd>{{ auth()->user()->simulationAttempts()->where('status', 'completed')->count() }}</dd>
-        <dt>Asesmen selesai</dt><dd>{{ auth()->user()->assessmentAttempts()->whereNotNull('completed_at')->count() }}</dd>
-        <dt>Rekomendasi baru</dt><dd>{{ auth()->user()->recommendations()->where('status', 'pending')->count() }}</dd>
-    </dl>
-@endif
-<form method="post" action="{{ route('logout') }}">
-    @csrf
-    <button type="submit">Keluar</button>
-</form>
-</div><div class="companion"><img src="{{ asset('simpanghami/hero.svg') }}" alt=""><h2>Pahami sebelum memilih.</h2><a class="learn" href="{{ url('/') }}#misi">Coba simulasi mini ↗</a></div></div>
+@php
+    $studentCount = \App\Models\User::where('role','mahasiswa')->count();
+    $missionCount = \App\Models\Mission::where('is_active',true)->count();
+    $competencyCount = \App\Models\Competency::count();
+@endphp
+<div class="wrap studio-home admin-studio">
+    <div class="workspace-head"><div><p class="eyebrow">Dasbor {{ $admin ? 'admin' : 'mahasiswa' }}</p><h1>Halo, {{ auth()->user()->name }}!</h1><p>Kelola pengalaman belajar dan pantau perkembangan peserta.</p></div><form method="post" action="{{ route('logout') }}">@csrf<button type="submit" class="text-btn">Keluar ↗</button></form></div>
+    @if ($admin)
+        <section class="learn-hero">
+            <div><span class="light-label">Pengelolaan pembelajaran</span><h2>Bangun ruang literasi yang lebih baik.</h2><p>Tinjau hasil latihan dan perbaiki materi berdasarkan kebutuhan mahasiswa.</p>@if(\Illuminate\Support\Facades\Route::has('admin.analitik12'))<a class="pill bright" href="{{ route('admin.analitik12') }}">Buka analitik →</a>@endif</div>
+            <div class="learn-visual"><img src="{{ asset('simpanghami/hero.svg') }}" width="620" height="540" alt=""></div>
+        </section>
+        <div class="learning-stats">
+            <div><small>Mahasiswa terdaftar</small><strong>{{ $studentCount }}</strong></div>
+            <div><small>Kompetensi</small><strong>{{ $competencyCount }}</strong></div>
+            <div><small>Misi aktif</small><strong>{{ $missionCount }}</strong></div>
+        </div>
+        <section class="section-studio"><div class="section-title"><div><h2>Ruang pengelolaan</h2><p>Pilih fitur sesuai kebutuhanmu.</p></div></div><div class="admin-links">
+            @if(\Illuminate\Support\Facades\Route::has('admin.analitik12'))
+                <a class="admin-link" href="{{ route('admin.analitik12') }}"><span class="admin-link-icon" aria-hidden="true">↗</span><h3>Analitik pembelajaran</h3><p>Partisipasi, perbandingan pre-test dan post-test, serta ringkasan misi.</p><b>Lihat analitik →</b></a>
+            @endif
+            @if(\Illuminate\Support\Facades\Route::has('konten13.index'))
+                <a class="admin-link" href="{{ route('konten13.index') }}"><span class="admin-link-icon lavender-icon" aria-hidden="true">✎</span><h3>Studio konten</h3><p>Periksa redaksi materi, tinjau pratinjau, dan kelola revisi.</p><b>Buka studio →</b></a>
+            @endif
+        </div></section>
+    @else
+        <a class="pill" href="{{ route('mahasiswa.dashboard') }}">Buka ruang belajar →</a>
+    @endif
+</div>
 @endsection

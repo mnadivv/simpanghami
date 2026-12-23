@@ -1,0 +1,119 @@
+/* The public site and saved learning area have distinct navigation. */
+body > .sh-site-header #nav .sh-mobile-context { display: none; }
+.sh-site-header .sh-header-context {
+    display: inline-flex; align-items: center; justify-content: space-between;
+    gap: 12px; min-height: 44px; padding: 9px 13px; margin: 0;
+    border-radius: 13px; text-decoration: none; font-size: 14px; font-weight: 700;
+    white-space: nowrap; line-height: 1.25;
+    transition: background var(--sh-nav-ease), color var(--sh-nav-ease), transform var(--sh-nav-ease), box-shadow var(--sh-nav-ease);
+}
+.sh-site-header .sh-context-secondary {
+    background: #fff; color: var(--sh-nav-ink); border: 1px solid var(--sh-nav-line);
+    box-shadow: 0 2px 7px #123c340a;
+}
+.sh-site-header .sh-header-context .sh-context-copy, .sh-site-header .sh-mobile-context .sh-context-copy {
+    display: grid; gap: 3px; font: inherit; color: inherit; white-space: normal; transform: none;
+}
+.sh-site-header .sh-header-context:hover .sh-context-copy { transform: none; color: inherit; }
+.sh-site-header .sh-context-copy small {
+    display: block; color: #526b60; font-size: 10px; font-weight: 400; letter-spacing: 0;
+}
+.sh-site-header .sh-header-context .sh-context-arrow, .sh-site-header .sh-mobile-context .sh-context-arrow {
+    display: grid; place-items: center; width: 26px; height: 26px; flex: none;
+    font-size: 17px; line-height: 1; border-radius: 8px;
+    background: var(--sh-nav-mint); color: var(--sh-nav-ink);
+    transition: background var(--sh-nav-ease), color var(--sh-nav-ease), transform var(--sh-nav-ease);
+}
+.sh-site-header .sh-context-primary .sh-context-arrow {
+    background: #ffffff19; color: var(--sh-nav-lime);
+}
+.sh-site-header .sh-context-secondary:hover {
+    background: var(--sh-nav-mint); color: var(--sh-nav-ink); text-decoration: none;
+    box-shadow: 0 4px 14px #123c3414;
+}
+.sh-site-header .sh-header-context:hover .sh-context-arrow,
+.sh-site-header .sh-mobile-context:hover .sh-context-arrow {
+    transform: translate(2px,-2px); background: var(--sh-nav-ink); color: var(--sh-nav-lime);
+}
+.sh-site-header .sh-header-context:active { transform: scale(.96); }
+body > .sh-site-header #nav a[data-section] { transition-duration: 260ms; }
+@media (max-width: 480px) {
+    .sh-site-header .sh-header-actions .sh-header-context { display: none; }
+    body > .sh-site-header #nav .sh-mobile-context {
+        display: flex; align-items: center; justify-content: space-between;
+        border: 1px solid var(--sh-nav-line); background: #f5f8f2;
+        margin-top: 6px; color: var(--sh-nav-ink); padding: 10px 14px;
+    }
+    body > .sh-site-header #nav .sh-mobile-context::after { display: none; }
+    body > .sh-site-header #nav .sh-mobile-context:hover { background: var(--sh-nav-mint); }
+    body > .sh-site-header #nav .sh-mobile-context:active { background: var(--sh-nav-lime); }
+}
+
+/* Cross-document transitions on eligible same-origin navigation; no interception. */
+@view-transition { navigation: auto; }
+body > .sh-site-header { view-transition-name: sh-stable-header; }
+::view-transition-old(root) {
+    animation: sh-page-out 170ms ease-in both;
+}
+::view-transition-new(root) {
+    animation: sh-page-in 270ms cubic-bezier(.2,.75,.25,1) both;
+}
+::view-transition-group(sh-stable-header) { animation-duration: 260ms; }
+::view-transition-old(sh-stable-header) { animation: sh-header-out 140ms ease-in both; }
+::view-transition-new(sh-stable-header) { animation: sh-header-in 220ms ease-out both; }
+@keyframes sh-page-out { to { opacity: .2; transform: translateY(-5px); } }
+@keyframes sh-page-in { from { opacity: .65; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes sh-header-out { to { opacity: 0; } }
+@keyframes sh-header-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* A subtle entrance also works without the View Transition API. */
+@media (prefers-reduced-motion: no-preference) {
+    body > #main-content { animation: sh-page-in 270ms cubic-bezier(.2,.75,.25,1); }
+    html:active-view-transition body > #main-content { animation: none; }
+    .sh-in-view { animation: sh-reveal-in 440ms cubic-bezier(.2,.75,.25,1); }
+    .sh-arrived { animation: sh-arrive 420ms cubic-bezier(.2,.75,.25,1); }
+    #demo[open] { animation: sh-dialog-in 240ms cubic-bezier(.2,.75,.25,1) both; }
+    #demo[open]::backdrop { animation: sh-backdrop-in 220ms ease-out both; }
+    #demo #content > :is(h2,p,strong,.option) { animation: sh-step-in 220ms ease-out both; }
+    #demo #content > .option:nth-of-type(2) { animation-delay: 25ms; }
+    #demo #content > .option:nth-of-type(3) { animation-delay: 50ms; }
+    .practice-page .select-option:has(input:checked) .selected-mark { animation: sh-check-in 220ms ease-out both; }
+    .practice-page .select-option .option-letter { transition: background .2s, color .2s, border-color .2s; }
+    .practice-page .quiz-card .select-option:active, .practice-page .confidence-grid label:active { transform: scale(.99); }
+    .landing-page main details[open] > p { animation: sh-step-in 240ms ease-out both; }
+    .sh09[open] > .sh09-body, .sh10[open] > .sh10-main { animation: sh-step-in 240ms ease-out both; }
+}
+@keyframes sh-reveal-in {
+    from { opacity: .7; translate: 0 10px; }
+    to { opacity: 1; translate: 0 0; }
+}
+@keyframes sh-arrive {
+    from { opacity: .6; translate: 0 7px; }
+    to { opacity: 1; translate: 0 0; }
+}
+@keyframes sh-dialog-in {
+    from { opacity: .6; scale: .98; translate: 0 8px; }
+    to { opacity: 1; scale: 1; translate: 0 0; }
+}
+@keyframes sh-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sh-step-in { from { opacity: .65; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+@keyframes sh-check-in { from { opacity: .5; scale: .8; } to { opacity: 1; scale: 1; } }
+@media (hover:hover) and (prefers-reduced-motion: no-preference) {
+    .learning-home .mission-card, .admin-home .admin-link {
+        transition: transform 220ms cubic-bezier(.2,.75,.25,1), box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .learning-home .mission-card:hover, .admin-home .admin-link:hover {
+        transform: translateY(-4px); box-shadow: 0 15px 32px #123c341c; border-color: #b4cdbb;
+    }
+    .landing-page .card:active, .learning-home .history-row:active { transform: scale(.985); }
+}
+@media print {
+    body > #main-content, .sh-in-view, .sh-arrived { opacity: 1 !important; animation: none !important; transform: none !important; translate: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+    html { scroll-behavior: auto !important; }
+    body > #main-content, .sh-in-view, .sh-arrived, #demo, #demo * { animation: none !important; }
+    .sh-header-context, .sh-context-arrow { transition: none !important; transform: none !important; }
+}

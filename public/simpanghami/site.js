@@ -38,15 +38,6 @@ const cases = [
  }
 ];
 
-const menu = document.querySelector('#menu');
-const nav = document.querySelector('#nav');
-function toggleNav(open) {
- nav.classList.toggle('open',open);
- menu.setAttribute('aria-expanded',String(open));
-}
-menu.onclick=()=>toggleNav(!nav.classList.contains('open'));
-nav.onclick=()=>toggleNav(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleNav(false)});
 const modal=document.querySelector('#demo');
 if(modal){
  const content=modal.querySelector('#content');

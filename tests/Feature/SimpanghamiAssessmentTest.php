@@ -5,12 +5,12 @@ namespace Tests\Feature;
 use App\Models\{Mission, Question, User};
 use App\Services\AssessmentPath;
 use Database\Seeders\{SimpanghamiCompetencySeeder, SimpanghamiMissionSeeder, SimpanghamiAssessmentSeeder};
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class SimpanghamiAssessmentTest extends TestCase
 {
-    use DatabaseTransactions;
+    use RefreshDatabase;
 
     public function test_quiz_sequence_ownership_and_scoring(): void
     {
@@ -19,6 +19,8 @@ class SimpanghamiAssessmentTest extends TestCase
         $this->seed(SimpanghamiAssessmentSeeder::class);
         $this->seed(SimpanghamiAssessmentSeeder::class);
         $this->assertSame(20, Question::count());
+        $edited = Question::where('type', 'pre')->firstOrFail();
+        $edited->update(['question_text' => $edited->question_text.' (redaksi uji)']);
         $user = User::factory()->create(['role' => 'mahasiswa']);
         $other = User::factory()->create(['role' => 'mahasiswa']);
         $path = app(AssessmentPath::class);
