@@ -136,6 +136,66 @@ body > .sh-site-footer {
 .sh-site-footer .sh-footer-group a:hover span { transform: translate(2px,-2px); color: var(--sh-nav-lime); }
 .sh-site-footer .sh-footer-group a:active { background: var(--sh-nav-lime); color: var(--sh-nav-ink); transform: scale(.98); }
 .sh-site-footer .sh-footer-group a:active span { color: var(--sh-nav-ink); }
+.sh-footer-game {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: #ffffff12;
+    border: 1px solid #ffffff26;
+    border-radius: 18px;
+}
+.sh-footer-game-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--sh-nav-lime);
+    color: var(--sh-nav-ink);
+    font-size: 24px;
+}
+.sh-footer-game-kicker {
+    margin: 0 0 2px;
+    color: var(--sh-nav-lime);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.sh-footer-game h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 18px;
+    line-height: 1.35;
+}
+.sh-footer-game-copy p:last-child {
+    margin: 4px 0 0;
+    color: #cde0d0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.sh-footer-game-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    background: var(--sh-nav-lime);
+    color: var(--sh-nav-ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+.sh-footer-game-cta span { font-size: 16px; }
+.sh-footer-game-cta:hover { background: #fff; color: var(--sh-nav-ink); transform: translateY(-1px); text-decoration: none; }
+.sh-footer-game-cta:active { transform: scale(.98); }
 .sh-footer-bottom { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #ffffff26; padding-top: 16px; }
 .sh-site-footer .sh-footer-bottom p { color: #cde0d0; font-size: 12px; font-weight: 400; margin: 0; }
 .sh-site-footer .sh-back-top {
@@ -195,6 +255,8 @@ body main nav.sh14 a:active, body.sh-admin-page main nav a:active { background: 
     .sh-site-header .sh-brand img { width: 34px; height: 34px; }
     .sh-footer-inner { grid-template-columns: 1fr; gap: 24px; padding-top: 30px; }
     .sh-site-footer .sh-footer-nav { gap: 12px; }
+    .sh-footer-game { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+    .sh-footer-game-cta { width: 100%; }
 }
 @media (max-width: 480px) {
     .sh-site-header .sh-brand { font-size: 15px; letter-spacing: -.055em; }

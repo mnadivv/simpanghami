@@ -7,7 +7,7 @@
 <span class="badge"><i></i> Simulasi literasi digital</span>
 <h1>Pahami <br>sebelum<br><em>memilih.<svg viewBox="0 0 330 23" aria-hidden="true"><path d="M4 18 Q135 -5 322 10 Q324 11 310 13 Q152 9 8 22Z" fill="#abd94b"/></svg></em></h1>
 <p>Pesan beasiswa, tawaran magang, hingga pengumuman kampus. Latih caramu membaca situasi sebelum mengambil keputusan.</p>
-<div class="actions"><button class="pill large" data-play="0">Coba simulasi <span>→</span></button><a href="{{ auth()->check() ? route('dashboard') : route('register') }}" class="learn">{{ auth()->check() ? 'Masuk ke dasbor' : 'Mulai belajar' }} ↗</a></div>
+<div class="actions"><a href="{{ route('game-simulasi') }}" class="pill large">Game Simulasi <span aria-hidden="true">↗</span></a><button class="pill large" data-play="0">Coba simulasi <span>→</span></button><a href="{{ auth()->check() ? route('dashboard') : route('register') }}" class="learn">{{ auth()->check() ? 'Masuk ke dasbor' : 'Mulai belajar' }} ↗</a></div>
 <div class="hero-proof"><span>✓ Kasus kehidupan kampus</span><span>✓ Belajar sesuai ritmemu</span></div>
 </div>
 <button class="figure" type="button" aria-label="Buka simulasi Beasiswa Impian bersama maskot Simpanghami" data-play="0"><img src="{{ asset('simpanghami/hero.svg') }}" alt="" width="620" height="540"><span>Klik aku untuk mulai!</span></button>

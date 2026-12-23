@@ -13,6 +13,7 @@
     $shContextHref = null;
     $shContextLabel = null;
     $shContextNote = null;
+    $shGameSimulasiHref = null;
     if ($shPublic) {
         $shLinks = [
             ['Beranda', url('/').'#atas', $shHome, 'atas'],
@@ -44,6 +45,7 @@
         $shContextHref = url('/').'#misi';
         $shContextLabel = 'Demo simulasi';
         $shContextNote = 'Skor tidak disimpan';
+        $shGameSimulasiHref = route('game-simulasi');
     }
 @endphp
 <a class="skip-link sh-skip" href="#main-content">Lewati ke konten</a>
@@ -61,6 +63,12 @@
                 <a class="sh-mobile-account" href="{{ route('login') }}" @if(request()->routeIs('login')) aria-current="page" @endif>Masuk</a>
                 <a class="sh-mobile-account" href="{{ route('register') }}" @if(request()->routeIs('register')) aria-current="page" @endif>Daftar</a>
             @endguest
+            @if ($shGameSimulasiHref)
+                <a class="sh-mobile-context" href="{{ $shGameSimulasiHref }}">
+                    <span class="sh-context-copy">Game Simulasi</span>
+                    <span class="sh-context-arrow" aria-hidden="true">↗</span>
+                </a>
+            @endif
             @if ($shContextHref)
                 <a class="sh-mobile-context" href="{{ $shContextHref }}">
                     <span class="sh-context-copy">{{ $shContextLabel }} @if($shContextNote)<small>{{ $shContextNote }}</small>@endif</span>
@@ -70,10 +78,18 @@
         </nav>
         <div class="actions sh-header-actions">
             @auth
-                <a class="sh-header-context {{ $shPublic ? 'pill sh-header-cta sh-context-primary' : 'sh-context-secondary' }}" href="{{ $shContextHref }}">
-                    <span class="sh-context-copy">{{ $shContextLabel }} @if($shContextNote)<small>{{ $shContextNote }}</small>@endif</span>
-                    <span class="sh-context-arrow" aria-hidden="true">↗</span>
-                </a>
+                @if ($shGameSimulasiHref)
+                    <a class="sh-header-context sh-context-secondary" href="{{ $shGameSimulasiHref }}">
+                        <span class="sh-context-copy">Game Simulasi</span>
+                        <span class="sh-context-arrow" aria-hidden="true">↗</span>
+                    </a>
+                @endif
+                @if ($shContextHref)
+                    <a class="sh-header-context {{ $shPublic ? 'pill sh-header-cta sh-context-primary' : 'sh-context-secondary' }}" href="{{ $shContextHref }}">
+                        <span class="sh-context-copy">{{ $shContextLabel }} @if($shContextNote)<small>{{ $shContextNote }}</small>@endif</span>
+                        <span class="sh-context-arrow" aria-hidden="true">↗</span>
+                    </a>
+                @endif
             @else
                 <a class="signin sh-header-signin" href="{{ route('login') }}" @if(request()->routeIs('login')) aria-current="page" @endif>Masuk</a>
                 <a class="pill sh-header-cta sh-register" href="{{ route('register') }}" @if(request()->routeIs('register')) aria-current="page" @endif>Daftar <span aria-hidden="true">↗</span></a>

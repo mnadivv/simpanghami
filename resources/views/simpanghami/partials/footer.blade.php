@@ -35,6 +35,15 @@
                 @endif
             </div>
         </nav>
+        <div class="sh-footer-game">
+            <div class="sh-footer-game-icon" aria-hidden="true">🕵️</div>
+            <div class="sh-footer-game-copy">
+                <p class="sh-footer-game-kicker">Game simulasi</p>
+                <h3>Coba jadi detektif hoaks</h3>
+                <p>Pilih bukti, alat, dan chat, lalu tentukan fakta atau hoaks.</p>
+            </div>
+            <a class="sh-footer-game-cta" href="{{ route('game-simulasi') }}">Mainkan Game Simulasi <span aria-hidden="true">↗</span></a>
+        </div>
         <div class="sh-footer-bottom">
             <p>© {{ now()->year }} SIMPANGHAMI · Pendidikan &amp; literasi</p>
             <a href="#atas" class="sh-back-top">Kembali ke atas <span aria-hidden="true">↑</span></a>
