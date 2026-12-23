@@ -16,8 +16,10 @@
 <script defer src="{{ asset('simpanghami/motion.js') }}"></script>
 </head>
 <body id="atas" class="@yield('pageclass')">
-@include('simpanghami.partials.navigation')
-<main id="main-content" tabindex="-1">@yield('content')</main>
-@include('simpanghami.partials.footer')
+    @include('simpanghami.partials.navigation')
+    <main id="main-content" tabindex="-1">@yield('content')</main>
+    @include('simpanghami.partials.footer')
+    @include('simpanghami.partials.cursor')
+</body>
 </body>
 </html>
