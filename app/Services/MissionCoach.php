@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
-use App\Models\{User, Mission, SimulationAttempt};
+use App\Models\Mission;
+use App\Models\SimulationAttempt;
+use App\Models\User;
 
 class MissionCoach
 {

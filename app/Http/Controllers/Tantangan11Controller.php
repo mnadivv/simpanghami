@@ -26,7 +26,7 @@ final class Tantangan11Controller extends Controller
             $right = (int) $answer['choice'] === [1, 2, 0][$i];
             $initial += (int) $right;
             $follow += (int) ((int) $answer['follow'] === [0, 1, 1][$i]);
-            $errors += (int) (!$right && $answer['sure']);
+            $errors += (int) (! $right && $answer['sure']);
         }
 
         TantanganAttempt::firstOrCreate([

@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Models\{Mission, User};
-use Database\Seeders\{SimpanghamiCompetencySeeder, SimpanghamiMissionSeeder};
+use App\Models\Mission;
+use App\Models\User;
+use Database\Seeders\SimpanghamiCompetencySeeder;
+use Database\Seeders\SimpanghamiMissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

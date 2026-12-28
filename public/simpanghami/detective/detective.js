@@ -1,44 +1,27 @@
-(() => {
-    const app = document.getElementById('detective-app');
-    if (!app) return;
+(function (global) {
+    'use strict';
 
-    const dataElement = document.getElementById('detective-data');
-    const scoresElement = document.getElementById('detective-scores');
-    const completedElement = document.getElementById('detective-completed');
-    if (!dataElement || !scoresElement || !completedElement) return;
+    const mount = (root, options) => {
+        options = options || {};
+        const cases = Array.isArray(options.cases) ? options.cases : [];
+        const scores = options.scores && typeof options.scores === 'object' ? { ...options.scores } : {};
+        const completed = new Set((options.completed || []).map((id) => String(id)));
+        const authenticated = Boolean(options.authenticated);
+        const loginUrl = options.loginUrl || '';
+        const scrollToTop = options.scroll !== false;
+        const mini = Boolean(options.mini);
+        const app = root;
+        if (!app) return null;
+        if (mini) root.classList.add('is-mini');
 
-    let cases = [];
-    let scores = {};
-    let completed = new Set();
-    let current = null;
-    let currentIndex = 0;
-    let finished = false;
-    let selectedVerdict = null;
-    let submitting = false;
-    let chatLocked = false;
+        let current = null;
+        let currentIndex = 0;
+        let finished = false;
+        let selectedVerdict = null;
+        let submitting = false;
+        let chatLocked = false;
 
-    const authenticated = app.dataset.auth === '1';
-    const loginUrl = app.dataset.loginUrl || '';
-
-    try {
-        cases = JSON.parse(dataElement.textContent) || [];
-        scores = JSON.parse(scoresElement.textContent) || {};
-        (JSON.parse(completedElement.textContent) || []).forEach((id) => completed.add(String(id)));
-    } catch (error) {
-        app.innerHTML = '<p class="detective-error">Data simulasi tidak dapat dimuat.</p>';
-        return;
-    }
-
-    if (!authenticated) {
-        try {
-            Object.assign(scores, JSON.parse(localStorage.getItem('simpanghami-detective-scores') || '{}'));
-            JSON.parse(localStorage.getItem('simpanghami-detective-completed') || '[]').forEach((id) => completed.add(String(id)));
-        } catch (error) {
-            // Apa pun isi localStorage yang rusak, tetap pakai skor dari server.
-        }
-    }
-
-    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
+        const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
         '&': '&amp;',
         '<': '&lt;',
         '>': '&gt;',
@@ -128,7 +111,14 @@
         submitting = false;
         chatLocked = false;
         renderCase();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const startRandomCase = (excludeId = current ? current.id : null) => {
+        const pool = cases.filter((item) => String(item.id) !== String(excludeId));
+        const source = pool.length ? pool : cases;
+        const next = source[Math.floor(Math.random() * source.length)];
+        if (next) startCase(next.id);
     };
 
     const renderCase = () => {
@@ -138,7 +128,7 @@
 
         app.innerHTML = `
             <div class="detective-case-screen">
-                <button class="btn ghost back" type="button" data-back>← Pilih kasus</button>
+                <button class="btn ghost back" type="button" data-back>${mini ? '↻ Soal lain' : '← Pilih kasus'}</button>
 
                 <div class="desk">
                     <aside class="case-file" aria-labelledby="case-title">
@@ -162,8 +152,8 @@
                     <section class="investigation" aria-label="Meja investigasi">
                         <div class="desk-tabs" role="tablist" aria-label="Alat bukti">
                             <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="web">Web</button>
-                            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="alat">${escapeHtml(tool?.name || 'Alat')}</button>
-                            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="chat">${escapeHtml(chat?.contact || 'Chat')}</button>
+                            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="alat">${mini ? 'Alat · ' : ''}${escapeHtml(tool?.name || 'Alat')}</button>
+                            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="chat">${mini ? 'Chat · ' : ''}${escapeHtml(chat?.contact || 'Chat')}</button>
                         </div>
 
                         <div class="tab-panel" data-panel="web" role="tabpanel">
@@ -217,7 +207,7 @@
                     </fieldset>
                     <div class="verdict-actions">
                         <button class="btn primary" type="button" data-submit>Simpan putusan</button>
-                        <button class="btn ghost" type="button" data-back2>← Kasus lain</button>
+                        <button class="btn ghost" type="button" data-back2>${mini ? '↻ Soal lain' : '← Kasus lain'}</button>
                     </div>
                     <p id="detective-status" class="detective-status" role="status"></p>
                     <div id="detective-result" class="result" aria-live="polite"></div>
@@ -230,7 +220,10 @@
 
     const bindCaseEvents = () => {
         app.querySelectorAll('[data-back], [data-back2]').forEach((button) => {
-            button.addEventListener('click', renderHome);
+            button.addEventListener('click', () => {
+                if (mini) startRandomCase(current ? current.id : null);
+                else renderHome();
+            });
         });
 
         app.querySelectorAll('[data-tab]').forEach((button) => {
@@ -364,17 +357,6 @@
         }, 650);
     };
 
-    const saveGuestScore = (id, score) => {
-        scores[id] = Math.max(bestScore(id), score);
-        completed.add(String(id));
-        try {
-            localStorage.setItem('simpanghami-detective-scores', JSON.stringify(scores));
-            localStorage.setItem('simpanghami-detective-completed', JSON.stringify([...completed]));
-        } catch (error) {
-            // Skor tetap bisa dilihat untuk sesi ini meski penyimpanan tersedia.
-        }
-    };
-
     const renderResult = (score, verdictCorrect, findingCorrect, data, findingLabel) => {
         const result = app.querySelector('#detective-result');
         if (!result) return;
@@ -387,17 +369,35 @@
             ? 'Tersimpan di akun Anda.'
             : data?.error
                 ? 'Skor ditampilkan, tetapi belum tersimpan.'
-                : 'Skor ini tersimpan di perangkat ini.';
+                : 'Skor tidak disimpan karena Anda belum masuk.';
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+        const loginAction = '/login';
+        const returnUrl = location.pathname + location.search;
         const loginLink = authenticated || !loginUrl ? '' : ' <a href="' + escapeHtml(loginUrl) + '">Masuk</a> untuk menyimpan ke akun.';
+
+        const loginPrompt = !authenticated && loginUrl ? `
+            <div class="login-prompt" id="detective-login-prompt" hidden>
+                <p class="login-prompt-copy">Skor dan putusanmu hanya tersimpan kalau kamu masuk.</p>
+                <form method="post" action="/login">
+                    <input type="hidden" name="_csrf" value="${escapeHtml(csrfToken)}">
+                    <input type="hidden" name="redirect" value="${escapeHtml(returnUrl)}">
+                    <input type="hidden" name="email" value="">
+                    <input type="hidden" name="password" value="">
+                    <button class="btn primary" type="submit">Masuk dan simpan skor</button>
+                </form>
+            </div>
+        ` : '';
 
         result.innerHTML = `
             <div class="result-card ${stampClass}">
+                <div class="result-kicker">Game Detektif</div>
                 <div class="stamp ${stampClass}">${stamp}</div>
                 <h4>Skor ${score} dari 100</h4>
                 <p>Putusanmu: <b>${verdictLabel}</b> · Jawaban benar: <b>${answerLabel}</b></p>
                 <p>Temuanmu: <b>${escapeHtml(findingLabel)}</b> · ${findingCorrect ? 'Benar' : 'Salah'}</p>
                 <p class="result-explanation">${escapeHtml(current.explanation)}</p>
                 <p class="save-note">${savedNote}${loginLink}</p>
+                ${loginPrompt}
                 <div class="verdict-actions">
                     <button class="btn" type="button" data-retry>Ulangi</button>
                     <button class="btn ghost" type="button" data-other-cases>Kasus lain</button>
@@ -406,7 +406,19 @@
         `;
 
         result.querySelector('[data-retry]')?.addEventListener('click', () => startCase(current.id));
-        result.querySelector('[data-other-cases]')?.addEventListener('click', renderHome);
+        result.querySelector('[data-other-cases]')?.addEventListener('click', () => {
+            if (mini) startRandomCase(current ? current.id : null);
+            else renderHome();
+        });
+
+        if (!authenticated) {
+            const prompt = app.querySelector('#detective-login-prompt');
+            if (prompt) {
+                prompt.hidden = false;
+                prompt.querySelector('a')?.focus?.({ preventScroll: true });
+            }
+        }
+
         result.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
 
@@ -440,36 +452,26 @@
         submitting = true;
 
         const finish = (payload) => {
-            completed.add(String(current.id));
-            if (!authenticated) {
-                try {
-                    localStorage.setItem('simpanghami-detective-completed', JSON.stringify([...completed]));
-                } catch (error) {
-                    // Abaikan jika penyimpanan lokal tidak tersedia.
+            if (authenticated) {
+                completed.add(String(current.id));
+                if (payload && payload.best_score !== null && payload.best_score !== undefined) {
+                    scores[current.id] = Math.max(bestScore(current.id), Number(payload.best_score));
                 }
             }
             if (payload && typeof payload.score === 'number') score = payload.score;
-            if (payload && payload.best_score !== null && payload.best_score !== undefined) {
-                scores[current.id] = Math.max(bestScore(current.id), Number(payload.best_score));
-            }
             const finalScore = payload && typeof payload.score === 'number' ? payload.score : score;
             const finalFindingCorrect = payload && typeof payload.finding_correct === 'boolean' ? payload.finding_correct : findingCorrect;
             renderResult(finalScore, verdictCorrect, finalFindingCorrect, payload, findingLabel);
         };
 
-        const fallback = () => {
-            saveGuestScore(current.id, score);
-            finish({ saved: false, best_score: scores[current.id] });
-        };
-
         if (!authenticated) {
-            fallback();
+            finish({ saved: false });
             return;
         }
 
         const token = document.querySelector('meta[name="csrf-token"]')?.content;
 
-        fetch(`/meja-detektif/${current.id}/result`, {
+        fetch(`/game-simulasi/${current.id}/result`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -488,9 +490,40 @@
             })
             .catch(() => {
                 submitting = false;
-                fallback();
+                finish({ saved: false, error: true });
             });
     };
 
-    renderHome();
-})();
+    if (mini) startRandomCase(null);
+    else renderHome();
+    return { renderHome };
+    };
+
+    const bootstrap = () => {
+        const app = document.getElementById('detective-app');
+        if (!app) return;
+        const dataElement = document.getElementById('detective-data');
+        const scoresElement = document.getElementById('detective-scores');
+        const completedElement = document.getElementById('detective-completed');
+        if (!dataElement || !scoresElement || !completedElement) return;
+        try {
+            mount(app, {
+                cases: JSON.parse(dataElement.textContent) || [],
+                scores: JSON.parse(scoresElement.textContent) || {},
+                completed: JSON.parse(completedElement.textContent) || [],
+                authenticated: app.dataset.auth === '1',
+                loginUrl: app.dataset.loginUrl || '',
+            });
+        } catch (error) {
+            app.innerHTML = '<p class="detective-error">Data simulasi tidak dapat dimuat.</p>';
+        }
+    };
+
+    global.SimpanghamiDetective = { mount };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrap);
+    } else {
+        bootstrap();
+    }
+})(window);

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class TantanganAttempt extends Model
 {
     protected $table = 'tantangan_attempts';
+
     protected $fillable = ['user_id', 'submission', 'initial_correct', 'follow_correct', 'confident_errors'];
 
     public static function recentFor(User $user): array

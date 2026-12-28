@@ -8,7 +8,7 @@
         <div class="reading-tools"><button type="button" data-large-text hidden aria-pressed="false" title="Perbesar teks">Aa+</button><button type="button" data-focus-mode hidden aria-pressed="false">Mode fokus</button></div>
     </div>
     <section class="practice-header">
-        <div><p class="eyebrow">{{ $attempt->mission->competency->name }} · Simulasi fiktif</p><h1>{{ $attempt->mission->title }}</h1></div>
+        <div><p class="eyebrow">{{ $attempt->mission->competency->name }} · Simulasi</p><h1>{{ $attempt->mission->title }}</h1></div>
         <div class="question-count"><strong>0{{ $rows->count()+1 }}</strong><span>/ 2 keputusan</span></div>
         <div class="steps-progress" aria-label="{{ $rows->count() }} dari 2 keputusan tersimpan">
             @foreach(range(1,2) as $step)<span class="{{ $step <= $rows->count() ? 'complete' : ($step === $rows->count()+1 ? 'current' : '') }}"></span>@endforeach

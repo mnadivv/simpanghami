@@ -20,6 +20,7 @@ class AssessmentController extends Controller
         if (! $question) {
             return to_route('mahasiswa.dashboard')->with('notice', 'Paket soal belum lengkap. Hubungi pengelola.');
         }
+
         return view('simpanghami.quiz', compact('question', 'type', 'done'));
     }
 
@@ -27,6 +28,7 @@ class AssessmentController extends Controller
     {
         $input = $request->validate(['question' => 'required|integer', 'option' => 'required|integer'],
             ['required' => 'Pilih satu jawaban terlebih dahulu.']);
+
         return DB::transaction(function () use ($request, $input, $path, $type) {
             $user = User::lockForUpdate()->findOrFail($request->user()->id);
             $state = $path->state($user);
@@ -52,6 +54,7 @@ class AssessmentController extends Controller
             if ($type === 'post') {
                 return to_route('asesmen.report');
             }
+
             return to_route('mahasiswa.dashboard')->with('notice', "Pre-test selesai. Skor awalmu {$score}/100.");
         });
     }
@@ -74,6 +77,7 @@ class AssessmentController extends Controller
             }
             $reviews[$type] = $answers;
         }
+
         return view('simpanghami.report', compact('pre', 'post', 'skills', 'reviews', 'early'));
     }
 }

@@ -13,7 +13,7 @@
     $shContextHref = null;
     $shContextLabel = null;
     $shContextNote = null;
-    $shGameSimulasiHref = null;
+    $shGameBackHref = null;
     if ($shPublic) {
         $shLinks = [
             ['Beranda', url('/').'#atas', $shHome, 'atas'],
@@ -33,6 +33,9 @@
         if (\Illuminate\Support\Facades\Route::has('konten13.index')) {
             $shLinks[] = ['Studio konten', route('konten13.index'), request()->routeIs('konten13.*'), null];
         }
+        if (\Illuminate\Support\Facades\Route::has('admin.soal.create')) {
+            $shLinks[] = ['Tambah soal', route('admin.soal.create'), request()->routeIs('admin.soal.*'), null];
+        }
         $shContextHref = url('/');
         $shContextLabel = 'Lihat situs';
     } elseif ($shStudentArea) {
@@ -45,7 +48,9 @@
         $shContextHref = url('/').'#misi';
         $shContextLabel = 'Demo simulasi';
         $shContextNote = 'Skor tidak disimpan';
-        $shGameSimulasiHref = route('game-simulasi');
+        if (request()->routeIs('game-simulasi')) {
+            $shGameBackHref = route('mahasiswa.dashboard');
+        }
     }
 @endphp
 <a class="skip-link sh-skip" href="#main-content">Lewati ke konten</a>
@@ -63,10 +68,13 @@
                 <a class="sh-mobile-account" href="{{ route('login') }}" @if(request()->routeIs('login')) aria-current="page" @endif>Masuk</a>
                 <a class="sh-mobile-account" href="{{ route('register') }}" @if(request()->routeIs('register')) aria-current="page" @endif>Daftar</a>
             @endguest
-            @if ($shGameSimulasiHref)
-                <a class="sh-mobile-context" href="{{ $shGameSimulasiHref }}">
-                    <span class="sh-context-copy">Game Simulasi</span>
-                    <span class="sh-context-arrow" aria-hidden="true">↗</span>
+            @if ($shGameBackHref)
+                <a class="sh-mobile-context sh-back-context" href="{{ $shGameBackHref }}">
+                    <svg class="sh-context-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                        <path d="M9 14 4 9l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M4 9h10a6 6 0 0 1 0 12h-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span class="sh-context-copy">Kembali</span>
                 </a>
             @endif
             @if ($shContextHref)
@@ -78,10 +86,13 @@
         </nav>
         <div class="actions sh-header-actions">
             @auth
-                @if ($shGameSimulasiHref)
-                    <a class="sh-header-context sh-context-secondary" href="{{ $shGameSimulasiHref }}">
-                        <span class="sh-context-copy">Game Simulasi</span>
-                        <span class="sh-context-arrow" aria-hidden="true">↗</span>
+                @if ($shGameBackHref)
+                    <a class="sh-header-context sh-context-secondary sh-back-context" href="{{ $shGameBackHref }}">
+                        <svg class="sh-context-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                            <path d="M9 14 4 9l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4 9h10a6 6 0 0 1 0 12h-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="sh-context-copy">Kembali</span>
                     </a>
                 @endif
                 @if ($shContextHref)

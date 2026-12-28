@@ -18,6 +18,14 @@ body > .sh-site-header #nav .sh-mobile-context { display: none; }
 .sh-site-header .sh-context-copy small {
     display: block; color: #526b60; font-size: 10px; font-weight: 400; letter-spacing: 0;
 }
+.sh-site-header .sh-context-icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+.sh-site-header .sh-back-context {
+    justify-content: flex-start;
+}
 .sh-site-header .sh-header-context .sh-context-arrow, .sh-site-header .sh-mobile-context .sh-context-arrow {
     display: grid; place-items: center; width: 26px; height: 26px; flex: none;
     font-size: 17px; line-height: 1; border-radius: 8px;
@@ -45,6 +53,7 @@ body > .sh-site-header #nav a[data-section] { transition-duration: 260ms; }
         margin-top: 6px; color: var(--sh-nav-ink); padding: 10px 14px;
     }
     body > .sh-site-header #nav .sh-mobile-context::after { display: none; }
+    body > .sh-site-header #nav .sh-mobile-context.sh-back-context { justify-content: flex-start; }
     body > .sh-site-header #nav .sh-mobile-context:hover { background: var(--sh-nav-mint); }
     body > .sh-site-header #nav .sh-mobile-context:active { background: var(--sh-nav-lime); }
 }

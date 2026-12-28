@@ -37,21 +37,22 @@ final class Analitik12Controller extends Controller
         }
 
         $paired = $this->pairedScores($since);
+
         return response()->view('simpanghami.analitik12',
-            compact('days','now','students','active','missions','challenge','paired'))
+            compact('days', 'now', 'students', 'active', 'missions', 'challenge', 'paired'))
             ->header('Cache-Control', 'private, no-store');
     }
 
     private function pairedScores($since): ?object
     {
         $table = 'assessment_attempts';
-        if (!Schema::hasTable($table)) {
+        if (! Schema::hasTable($table)) {
             return null;
         }
         $cols = Schema::getColumnListing($table);
-        $type = array_values(array_intersect(['phase','type','assessment_type','test_type','kind','stage'], $cols))[0] ?? null;
-        $end = array_values(array_intersect(['completed_at','finished_at','submitted_at'], $cols))[0] ?? null;
-        if (!$type || !$end || array_diff(['user_id','score','id'], $cols)) {
+        $type = array_values(array_intersect(['phase', 'type', 'assessment_type', 'test_type', 'kind', 'stage'], $cols))[0] ?? null;
+        $end = array_values(array_intersect(['completed_at', 'finished_at', 'submitted_at'], $cols))[0] ?? null;
+        if (! $type || ! $end || array_diff(['user_id', 'score', 'id'], $cols)) {
             return null;
         }
         // Ambil satu percobaan selesai per mahasiswa dan jenis tes.
@@ -60,13 +61,14 @@ final class Analitik12Controller extends Controller
                 ->whereNotNull($end)->whereNotNull('score')
                 ->selectRaw('user_id, MAX(id) AS attempt_id')->groupBy('user_id');
         };
-        $pre = $latest(['pre','pretest','pre_test','pre-test']);
-        $post = $latest(['post','posttest','post_test','post-test']);
-        return DB::table('users as u')->where('u.role','mahasiswa')
+        $pre = $latest(['pre', 'pretest', 'pre_test', 'pre-test']);
+        $post = $latest(['post', 'posttest', 'post_test', 'post-test']);
+
+        return DB::table('users as u')->where('u.role', 'mahasiswa')
             ->joinSub($pre, 'p', 'p.user_id', '=', 'u.id')
             ->joinSub($post, 'q', 'q.user_id', '=', 'u.id')
-            ->join($table.' as a','a.id','=','p.attempt_id')
-            ->join($table.' as b','b.id','=','q.attempt_id')
+            ->join($table.' as a', 'a.id', '=', 'p.attempt_id')
+            ->join($table.' as b', 'b.id', '=', 'q.attempt_id')
             ->whereColumn('b.'.$end, '>=', 'a.'.$end)
             ->when($since, fn ($q) => $q->where('b.'.$end, '>=', $since))
             ->selectRaw('COUNT(*) AS n, AVG(a.score) AS pre_score, AVG(b.score) AS post_score,

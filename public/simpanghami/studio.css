@@ -75,6 +75,51 @@ body [hidden]{display:none!important}
 .mission-body h3{margin:10px 0 9px;font-size:24px;line-height:1.15}
 .mission-body p{font-size:.94rem;line-height:1.6;margin-bottom:18px;flex:1}
 .mission-body form button{border-radius:12px;width:100%;display:flex;justify-content:space-between;margin:0;min-height:46px}
+.studio-home .mission-grid--combine{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mission-grid--combine .mission-combined{grid-column:span 2}
+.mission-grid--combine .mission-card-game{grid-column:span 1}
+.mission-combined{display:flex;flex-direction:column}
+.mission-combined-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 22px 18px;border-bottom:1px solid var(--line)}
+.mission-combined-head small{display:block;font-size:.74rem;line-height:1.4;color:#456c59}
+.mission-combined-head h3{margin:5px 0 6px;font-size:24px;line-height:1.15}
+.mission-combined-head p{margin:0;max-width:58ch;font-size:.9rem;line-height:1.55;color:var(--muted)}
+.mission-list{display:flex;flex-direction:column;flex:1;justify-content:flex-start}
+.mission-row{flex:0 0 auto}
+.mission-row{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 22px;border-top:1px solid var(--line)}
+.mission-row:first-child{border-top:0}
+.mission-row-cover{width:88px;height:64px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:#f2f6ef}
+.mission-row-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.mission-row-body{min-width:0}
+.mission-row-body small{font-size:.74rem;line-height:1.4;color:#456c59}
+.mission-row-body h4{margin:3px 0 4px;font-size:18px;line-height:1.2}
+.mission-row-body p{margin:0;font-size:.85rem;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2;overflow:hidden}
+.mission-row-action{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:142px}
+.mission-row-action .mission-status{position:static;font-size:.68rem;padding:5px 9px}
+.mission-row-action form button{border-radius:12px;width:100%;display:flex;justify-content:space-between;align-items:center;margin:0;min-height:42px;font-size:.84rem}
+.mission-row-action .locked-note{padding:9px 10px;font-size:.74rem;text-align:center}
+.mission-list-empty{margin:0;padding:24px 22px;color:var(--muted);font-size:.9rem}
+.mission-card-game{display:flex;flex-direction:column;color:inherit;text-decoration:none}
+.mission-card-game .mission-cover img{width:100%;height:100%;object-fit:cover;object-position:center}
+.mission-card-game .mission-body b{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--green);font-size:15px}
+.mission-card-game:hover .mission-body b{text-decoration:underline}
+@media(max-width:940px){
+ .studio-home .mission-grid--combine{grid-template-columns:1fr}
+ .mission-grid--combine .mission-combined,
+ .mission-grid--combine .mission-card-game{grid-column:auto}
+}
+@media(max-width:480px){
+ .mission-combined-head{padding:18px}
+ .mission-row{grid-template-columns:72px minmax(0,1fr);padding:14px 18px}
+ .mission-row-cover{width:72px;height:56px}
+ .mission-row-action{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;min-width:0}
+ .mission-row-action form button{width:auto;min-width:150px}
+}
+.mission-method{display:flex;align-items:center;gap:9px;padding:12px 22px;min-height:42px;background:#cfe0c4;border-bottom:1px solid var(--line)}
+.mission-method-label{font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#1e6d5b}
+.mission-method-label::before{content:"";width:22px;height:3px;border-radius:99px;background:#4e956b;flex:none}
+.mission-method-game{padding:12px 22px;background:#dd9b88}
+.mission-method-game .mission-method-label{color:#4a241f}
+.mission-method-game .mission-method-label::before{background:#fff}
 .locked-note{color:#49645d;background:#eef2eb;padding:11px 12px;border-radius:12px;font-size:.82rem;font-weight:700}
 .next-practice{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#edf6e7;border:1px solid #d6e8cd;border-radius:20px;padding:24px;margin:24px 0}
 .next-practice h3{font-size:23px;margin:8px 0}.next-practice form{flex:none}.next-practice form button{margin:0;width:auto}
@@ -181,7 +226,7 @@ body [hidden]{display:none!important}
 .compare-bar.pre progress{accent-color:#8c77c3}
 .method-note{font-size:.85rem;margin-top:14px;color:var(--muted)}
 .review-controls{display:flex;gap:8px;flex-wrap:wrap}.review-group h3{font-size:22px;margin-top:20px}.review-question{padding:15px 0;border-bottom:1px solid var(--line)}.review-question summary{gap:10px}.review-question summary:after{margin-left:4px}
-.admin-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.admin-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .admin-link{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}
 .admin-link:hover{background:#f9fcf6;transform:translateY(-3px)}
 .admin-link-icon{width:54px;height:54px;display:grid;place-items:center;background:#dfeeda;border-radius:15px;color:#276849;font-size:27px;font-weight:700}
@@ -203,6 +248,11 @@ body [hidden]{display:none!important}
 .account-page .panel input:focus{background:white}
 .account-page .companion{background:#eaf2df;border:1px solid #dee8d6;border-radius:26px;padding:28px}
 .account-page .companion p{margin:4px auto 20px;max-width:39ch}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:22px 0 0;color:var(--muted);font-size:13px;font-weight:700}
+.auth-divider::before,.auth-divider::after{content:"";height:1px;background:var(--line);flex:1}
+.google-btn{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border:1px solid #b5c8c1;border-radius:12px;background:white;font-weight:700;color:var(--ink);text-decoration:none}
+.google-btn:hover{background:#f6faf3;border-color:#8aa89a;box-shadow:0 8px 20px #08433712;transform:translateY(-1px)}
+.google-btn svg{width:20px;height:20px;flex:0 0 auto}
 .password-field{display:flex;position:relative;align-items:center}
 .password-field input{padding-right:100px!important}
 .password-field .password-toggle{position:absolute;right:7px;width:auto;font-size:.78rem;font-weight:bold;color:var(--green);background:#edf5e8;border-radius:9px;padding:8px 10px;margin:0;min-height:34px}

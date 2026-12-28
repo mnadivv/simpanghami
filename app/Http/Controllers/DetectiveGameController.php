@@ -12,6 +12,22 @@ class DetectiveGameController extends Controller
 {
     public function index()
     {
+        $data = $this->gameData();
+
+        return view('simpanghami.detective.index', [
+            'cases' => $data['cases'],
+            'scores' => $data['scores'],
+            'completed' => $data['completed'],
+        ]);
+    }
+
+    public function data(): JsonResponse
+    {
+        return response()->json($this->gameData());
+    }
+
+    private function gameData(): array
+    {
         $cases = DetectiveCase::with(['sources', 'tools.options', 'chat.replies'])
             ->where('is_active', true)
             ->orderBy('sort_order')
@@ -71,11 +87,13 @@ class DetectiveGameController extends Controller
                 ->all()
             : [];
 
-        return view('simpanghami.detective.index', [
+        return [
             'cases' => $payload,
             'scores' => $scores,
             'completed' => $completed,
-        ]);
+            'authenticated' => auth()->check(),
+            'login_url' => route('login'),
+        ];
     }
 
     public function storeResult(Request $request, DetectiveCase $case): JsonResponse

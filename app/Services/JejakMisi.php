@@ -17,7 +17,7 @@ final class JejakMisi
             ];
         }
 
-        if (!$rows) {
+        if (! $rows) {
             return [];
         }
 
