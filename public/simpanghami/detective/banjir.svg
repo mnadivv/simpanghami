@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <defs>
+    <linearGradient id="l" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#5d6d7c"/>
+      <stop offset="1" stop-color="#b9c2c6"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#8a7352"/>
+      <stop offset="1" stop-color="#4f3f2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="220" fill="url(#l)"/>
+  <path d="M55 62L160 20l105 42z" fill="#7a3b32"/>
+  <rect x="65" y="62" width="190" height="100" fill="#d8ccb4"/>
+  <rect x="76" y="76" width="16" height="26" fill="#3d4f5c"/>
+  <rect x="106" y="76" width="16" height="26" fill="#3d4f5c"/>
+  <rect x="136" y="76" width="16" height="26" fill="#3d4f5c"/>
+  <rect x="166" y="76" width="16" height="26" fill="#3d4f5c"/>
+  <rect x="196" y="76" width="16" height="26" fill="#3d4f5c"/>
+  <rect x="226" y="76" width="16" height="26" fill="#3d4f5c"/>
+  <rect x="76" y="118" width="16" height="26" fill="#3d4f5c"/>
+  <rect x="106" y="118" width="16" height="26" fill="#3d4f5c"/>
+  <rect x="136" y="118" width="16" height="26" fill="#3d4f5c"/>
+  <rect x="166" y="118" width="16" height="26" fill="#3d4f5c"/>
+  <rect x="196" y="118" width="16" height="26" fill="#3d4f5c"/>
+  <rect x="226" y="118" width="16" height="26" fill="#3d4f5c"/>
+  <rect x="125" y="106" width="70" height="9" fill="#fff"/>
+  <text x="130" y="112" font-size="5" fill="#1b2529">DIES NATALIS KE-38</text>
+  <circle cx="28" cy="118" r="26" fill="#2f4a35"/>
+  <circle cx="296" cy="112" r="30" fill="#2f4a35"/>
+  <rect y="148" width="320" height="72" fill="url(#a)"/>
+  <path d="M20 165h70M120 182h110M60 202h90M220 160h60" stroke="#c7b48e" opacity=".5"/>
+</svg>

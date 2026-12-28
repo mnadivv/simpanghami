@@ -47,11 +47,25 @@ small{font-weight:700;letter-spacing:.13em;color:var(--green);font-size:12px}
 h2{font-size:clamp(32px,3.5vw,46px);margin-top:10px}
 .sectionhead{align-items:end;gap:12px;flex-wrap:wrap}.sectionhead p{font-size:14px}
 .cards{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.cards-4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card-game{color:inherit;text-decoration:none}
+.card-game svg{background:#dce8f5}
+#detective-dialog{width:min(1080px,94vw)}
+.detective-mount{max-height:70vh;overflow-y:auto;padding:2px 4px 18px}
+.detective-mount .detective-app{margin-top:0}
+.detective-app.is-mini .desk{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.detective-app.is-mini .case-image{display:block;width:100%;margin:14px 0 8px}
+.detective-app.is-mini .case-image img{width:100%;height:260px;object-fit:contain;background:var(--paper)}
+@media (min-width: 900px){
+    .detective-app.is-mini .case-image img{height:340px}
+}
+.detective-loading{padding:48px 24px;text-align:center;color:var(--muted);font-size:14px}
 .card{display:flex;flex-direction:column;text-align:left;border-radius:26px;overflow:hidden;background:white;border:1px solid var(--line)}
 .card:hover{transform:translateY(-6px);box-shadow:0 16px 35px #173c3515}
-.card svg{width:100%;height:172px;display:block}
-.mint svg{background:#d9f3d2}.peach svg{background:#ffe6c7}.lavender svg{background:#e8e2ff}
-.card:hover svg{transform:scale(1.04)}
+.card svg,.card img{width:100%;height:172px;display:block}
+.card img{object-fit:cover}
+.lavender svg{background:#e8e2ff}
+.card:hover svg,.card:hover img{transform:scale(1.04)}
 .card div{padding:25px;display:flex;flex-direction:column;flex:1}
 .card small{font-size:11px}
 h3{font-size:25px;margin:12px 0}

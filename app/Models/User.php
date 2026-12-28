@@ -14,9 +14,10 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
+    use HasFactory, Notifiable;
+
     /** @use HasFactory<UserFactory> */
     use HasSimpanghamiRelations;
-    use HasFactory, Notifiable;
 
     /**
      * Get the attributes that should be cast.

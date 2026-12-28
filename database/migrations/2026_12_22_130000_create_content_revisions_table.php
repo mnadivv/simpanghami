@@ -4,7 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('sh_content_revisions', function (Blueprint $table) {
@@ -18,6 +19,7 @@ return new class extends Migration {
             $table->index(['kind', 'record_id', 'id']);
         });
     }
+
     public function down(): void
     {
         Schema::dropIfExists('sh_content_revisions');

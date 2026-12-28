@@ -20,6 +20,7 @@
             <div><small>Misi aktif</small><strong>{{ $missionCount }}</strong></div>
         </div>
         <section class="section-studio"><div class="section-title"><div><h2>Ruang pengelolaan</h2><p>Pilih fitur sesuai kebutuhanmu.</p></div></div><div class="admin-links">
+            <a class="admin-link" href="{{ route('admin.soal.create') }}"><span class="admin-link-icon" aria-hidden="true">＋</span><h3>Tambah soal</h3><p>Buat kuis cerita baru atau kasus game detektif beserta kunci, bukti, dan alat bantuannya.</p><b>Mulai menulis →</b></a>
             @if(\Illuminate\Support\Facades\Route::has('admin.analitik12'))
                 <a class="admin-link" href="{{ route('admin.analitik12') }}"><span class="admin-link-icon" aria-hidden="true">↗</span><h3>Analitik pembelajaran</h3><p>Partisipasi, perbandingan pre-test dan post-test, serta ringkasan misi.</p><b>Lihat analitik →</b></a>
             @endif

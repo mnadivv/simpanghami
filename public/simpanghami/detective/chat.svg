@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <rect width="320" height="220" fill="#e5ddd3"/>
+  <rect width="320" height="48" fill="#0b6156"/>
+  <circle cx="30" cy="24" r="15" fill="#e8a317"/>
+  <text x="54" y="23" font-size="11" fill="#fff">Tim Seleksi Resmi</text>
+  <text x="54" y="36" font-size="5" fill="#fff">+62 000-0000-0199</text>
+  <rect x="20" y="70" width="230" height="70" rx="10" fill="#fff"/>
+  <text x="32" y="96" font-size="11">Kirim foto KK hari ini ya,</text>
+  <text x="32" y="116" font-size="11">agar jadwalmu tidak hangus.</text>
+</svg>

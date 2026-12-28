@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\{Mission, User};
-use App\Services\MissionCoach;
+use App\Models\DetectiveCase;
+use App\Models\Mission;
+use App\Models\User;
 use App\Services\AssessmentPath;
+use App\Services\MissionCoach;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 
 class MisiController extends Controller
@@ -17,13 +20,69 @@ class MisiController extends Controller
         $ongoing = $user->simulationAttempts()->where('status', 'in_progress')->get()->keyBy('mission_id');
         $completed = $user->simulationAttempts()->where('status', 'completed');
         $finishedIds = (clone $completed)->whereIn('mission_id', $missions->modelKeys())->distinct()->pluck('mission_id');
+        $state = app(AssessmentPath::class)->state($user);
+        $detectiveAttempts = $user->detectiveAttempts()->with('case')->get();
+
         $done = $finishedIds->count();
-        $history = $completed->with('mission')->orderByDesc('completed_at')->orderByDesc('id')->simplePaginate(6);
+        $caseIds = DetectiveCase::where('is_active', true)->pluck('id');
+        $activityDone = $done
+            + ($state['pre']?->completed_at ? 1 : 0)
+            + ($state['post']?->completed_at ? 1 : 0)
+            + $detectiveAttempts->whereIn('detective_case_id', $caseIds)->pluck('detective_case_id')->unique()->count();
+        $activityTotal = $missions->count() + 2 + $caseIds->count();
+
+        $missionAttempts = $completed->with('mission')->get();
+
+        $assessmentAttempts = $user->assessmentAttempts()->whereNotNull('completed_at')->get();
+
+        $assessmentItems = $assessmentAttempts->map(fn ($attempt) => [
+            'type' => 'assessment',
+            'id' => $attempt->id,
+            'title' => $attempt->type === 'post' ? 'Post-test' : 'Pre-test',
+            'meta' => ($attempt->type === 'post' ? 'Post-test' : 'Pre-test').' · '.$attempt->completed_at->format('d/m/Y'),
+            'score' => (float) $attempt->score,
+            'url' => route('asesmen.report'),
+            'icon' => $attempt->type === 'post' ? '📈' : '📝',
+            'completed_at' => $attempt->completed_at,
+        ]);
+
+        $historyItems = $missionAttempts->map(fn ($attempt) => [
+            'type' => 'mission',
+            'id' => $attempt->id,
+            'title' => $attempt->mission->title,
+            'meta' => 'Percobaan #'.$attempt->id.' · '.$attempt->completed_at->format('d/m/Y'),
+            'score' => (float) $attempt->score,
+            'url' => route('misi.show', $attempt->id),
+            'icon' => '✓',
+            'completed_at' => $attempt->completed_at,
+        ])->concat($detectiveAttempts->map(fn ($attempt) => [
+            'type' => 'detective',
+            'id' => $attempt->id,
+            'title' => $attempt->case->title,
+            'meta' => 'Game Detektif · '.$attempt->completed_at->format('d/m/Y'),
+            'score' => (float) $attempt->score,
+            'url' => route('game-simulasi'),
+            'icon' => '🕵️',
+            'completed_at' => $attempt->completed_at,
+        ]))->concat($assessmentItems)->sort(function ($a, $b) {
+            $date = $b['completed_at']->getTimestamp() <=> $a['completed_at']->getTimestamp();
+
+            return $date !== 0 ? $date : $b['id'] <=> $a['id'];
+        })->values();
+
+        $perPage = 6;
+        $page = max(1, $request->integer('page'));
+        $history = new LengthAwarePaginator(
+            $historyItems->forPage($page, $perPage)->values(),
+            $historyItems->count(),
+            $perPage,
+            $page,
+            ['path' => url()->current()]
+        );
         $next = $user->recommendations()->where('status', 'pending')->with('mission')
             ->whereHas('mission', fn ($q) => $q->where('is_active', true))->latest('id')->first();
 
-        $state = app(AssessmentPath::class)->state($user);
-        return view('simpanghami.student', compact('finishedIds', 'state', 'user', 'missions', 'ongoing', 'done', 'history', 'next'));
+        return view('simpanghami.student', compact('finishedIds', 'state', 'user', 'missions', 'ongoing', 'done', 'history', 'next', 'activityDone', 'activityTotal'));
     }
 
     public function start(Request $request, Mission $mission)
@@ -32,6 +91,7 @@ class MisiController extends Controller
             return to_route('asesmen.show', 'pre');
         }
         abort_unless($mission->is_active, 404);
+
         return DB::transaction(function () use ($request, $mission) {
             $user = User::lockForUpdate()->findOrFail($request->user()->id);
             $first = $mission->scenarios()->where('is_start', true)->sole();
@@ -39,6 +99,7 @@ class MisiController extends Controller
                 ['mission_id' => $mission->id, 'status' => 'in_progress'],
                 ['current_scenario_id' => $first->id, 'started_at' => now()]
             );
+
             return to_route('misi.show', $attempt->id);
         });
     }
@@ -51,6 +112,7 @@ class MisiController extends Controller
         if ($attempt->status === 'completed') {
             $next = $user->recommendations()->with('mission')->where('status', 'pending')
                 ->whereHas('mission', fn ($q) => $q->where('is_active', true))->latest('id')->first();
+
             return view('simpanghami.result', compact('attempt', 'rows', 'next'));
         }
 
@@ -58,7 +120,8 @@ class MisiController extends Controller
             return to_route('asesmen.show', 'pre');
         }
         abort_unless($attempt->status === 'in_progress' && $attempt->mission->is_active, 404);
-        $node = $attempt->mission->scenarios()->with(['choices','evidences'])->findOrFail($attempt->current_scenario_id);
+        $node = $attempt->mission->scenarios()->with(['choices', 'evidences'])->findOrFail($attempt->current_scenario_id);
+
         return view('simpanghami.play', compact('node', 'attempt', 'rows'));
     }
 
@@ -103,6 +166,7 @@ class MisiController extends Controller
             } else {
                 $attempt->update(['current_scenario_id' => $next->id]);
             }
+
             return to_route('misi.show', $id);
         });
     }

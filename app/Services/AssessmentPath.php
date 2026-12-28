@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
-use App\Models\{Mission, Question, User};
+use App\Models\Mission;
+use App\Models\Question;
+use App\Models\User;
 
 class AssessmentPath
 {
@@ -42,6 +44,7 @@ class AssessmentPath
         }
         $test = $user->assessmentAttempts()->where('type', $type)->latest('id')->first();
         $answered = $test ? $test->assessmentAnswers()->pluck('question_id')->all() : [];
+
         return [$items->first(fn ($q) => ! in_array($q->id, $answered)), count($answered)];
     }
 }

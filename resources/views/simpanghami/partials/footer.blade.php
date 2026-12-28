@@ -35,6 +35,7 @@
                 @endif
             </div>
         </nav>
+
         <div class="sh-footer-bottom">
             <p>© {{ now()->year }} SIMPANGHAMI · Pendidikan &amp; literasi</p>
             <a href="#atas" class="sh-back-top">Kembali ke atas <span aria-hidden="true">↑</span></a>

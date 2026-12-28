@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             } else {
                 $this->call(SimpanghamiAssessmentSeeder::class);
             }
+            $this->call(DetectiveGameSeeder::class);
         });
     }
 }

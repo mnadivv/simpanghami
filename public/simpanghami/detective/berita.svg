@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <rect width="320" height="220" fill="#fff"/>
+  <text x="20" y="28" font-size="15" fill="#a3242b">Kabar Nusantara</text>
+  <text x="20" y="58" font-size="17">UNRAYA Naikkan UKT 30%</text>
+  <text x="20" y="72" font-size="5">Edisi 20 Desember 2026</text>
+  <rect x="20" y="80" width="280" height="80" fill="#8d9aa5"/>
+  <rect x="34" y="172" width="250" height="6" rx="3" fill="#c9ced3"/>
+  <rect x="34" y="186" width="250" height="6" rx="3" fill="#c9ced3"/>
+  <rect x="34" y="200" width="150" height="6" rx="3" fill="#c9ced3"/>
+</svg>

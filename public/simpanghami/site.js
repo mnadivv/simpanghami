@@ -82,5 +82,20 @@ if(modal){
    });
   });
  }
- document.querySelectorAll('[data-play]').forEach(button=>button.onclick=()=>play(Number(button.dataset.play)));
+ document.querySelectorAll('[data-play]').forEach(button=>button.onclick=()=>{
+  const value=button.dataset.play;
+  const index=value==='mix' ? Math.floor(Math.random()*cases.length) : Number(value);
+  play(index);
+});
+
+document.querySelectorAll('a[href="#misi"], a[href$="#misi"]').forEach(link=>{
+  link.addEventListener('click',(event)=>{
+    const target=document.getElementById('misi');
+    if(!target) return;
+    event.preventDefault();
+    const behavior=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+    target.scrollIntoView({behavior, block:'start'});
+    if(history.pushState) history.pushState(null,'','#misi');
+  });
+});
 }

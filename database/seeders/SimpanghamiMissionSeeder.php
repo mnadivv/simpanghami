@@ -2,7 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\{Competency, Mission};
+use App\Models\Competency;
+use App\Models\Mission;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -16,6 +17,7 @@ class SimpanghamiMissionSeeder extends Seeder
                 $skill = Competency::where('name', $case['skill'])->lockForUpdate()->firstOrFail();
                 if (Mission::where('title', $case['name'])->exists()) {
                     $this->command?->warn('Dilewati karena judul sudah ada: '.$case['name']);
+
                     continue;
                 }
 

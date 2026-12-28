@@ -2,9 +2,13 @@
 
 namespace Tests\Feature;
 
-use App\Models\{Mission, Question, User};
+use App\Models\Mission;
+use App\Models\Question;
+use App\Models\User;
 use App\Services\AssessmentPath;
-use Database\Seeders\{SimpanghamiCompetencySeeder, SimpanghamiMissionSeeder, SimpanghamiAssessmentSeeder};
+use Database\Seeders\SimpanghamiAssessmentSeeder;
+use Database\Seeders\SimpanghamiCompetencySeeder;
+use Database\Seeders\SimpanghamiMissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

@@ -29,6 +29,19 @@
   let hot = false;
   let lastEl = null;
   let lastFrame = performance.now();
+  const positionKey = 'simpanghami.cursor.pos';
+  let lastSaved = 0;
+
+  function savePosition(x, y) {
+    const now = performance.now();
+    if (now - lastSaved < 250) return;
+    lastSaved = now;
+    try {
+      window.localStorage.setItem(positionKey, x + ',' + y);
+    } catch (error) {
+      // Storage unavailable: the cursor will wait for the next movement.
+    }
+  }
 
   function parseColor(value) {
     const match = value.match(/rgba?\(([^)]+)\)/);
@@ -89,6 +102,7 @@
     }
     targetX = x;
     targetY = y;
+    savePosition(x, y);
     sample(x, y);
 
     const el = document.elementFromPoint(x, y);
@@ -125,6 +139,25 @@
     move(x, y);
   }
 
+  function restorePosition() {
+    let raw = null;
+    try {
+      raw = window.localStorage.getItem(positionKey);
+    } catch (error) {
+      return;
+    }
+    if (!raw) return;
+
+    const parts = raw.split(',');
+    const x = Number(parts[0]);
+    const y = Number(parts[1]);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) return;
+
+    show(x, y);
+    document.body.classList.add('cursor-ready');
+  }
+
   function hide() {
     visible = false;
     root.classList.remove('is-visible');
@@ -157,17 +190,35 @@
   });
   window.addEventListener('blur', hide);
 
-  const dialog = document.querySelector('dialog');
-  if (dialog) {
+  const syncCursor = () => {
+    const dialog = document.querySelector('dialog[open]');
+    if (dialog && root.parentElement !== dialog) {
+      dialog.appendChild(root);
+    } else if (!dialog && root.parentElement !== document.body) {
+      document.body.appendChild(root);
+    }
+  };
+
+  document.querySelectorAll('dialog').forEach((dialog) => {
     dialog.addEventListener('toggle', () => {
+      syncCursor();
+      const showCursor = () => {
+        if (!root.matches(':popover-open')) root.showPopover();
+        root.classList.add('is-visible');
+      };
       if (dialog.open) {
-        if (root.matches(':popover-open')) root.hidePopover();
-        root.showPopover();
-        sample(targetX, targetY);
+        if (visible) showCursor();
       } else if (visible) {
-        root.showPopover();
+        setTimeout(showCursor, 50);
       }
     });
+  });
+
+  syncCursor();
+  try {
+    restorePosition();
+  } catch (error) {
+    // Keep the cursor hidden until the next pointer event.
   }
 
   requestAnimationFrame(frame);

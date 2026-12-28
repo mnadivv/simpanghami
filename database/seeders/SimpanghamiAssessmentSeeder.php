@@ -2,7 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\{Competency, Question};
+use App\Models\Competency;
+use App\Models\Question;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;

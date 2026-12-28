@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <rect width="320" height="220" fill="#eef1f4"/>
+  <rect width="320" height="36" fill="#14395f"/>
+  <text x="16" y="23" font-size="12" fill="#fff">Portal Akademik</text>
+  <rect x="20" y="56" width="280" height="110" rx="8" fill="#fff"/>
+  <text x="36" y="86" font-size="14">Pengisian KRS</text>
+  <text x="36" y="118" font-size="24">11 Januari</text>
+  <text x="36" y="150" font-size="4.5">Salinan tersimpan: 1 Desember 2026</text>
+  <rect x="34" y="180" width="250" height="6" rx="3" fill="#c9ced3"/>
+  <rect x="34" y="194" width="250" height="6" rx="3" fill="#c9ced3"/>
+  <rect x="34" y="208" width="150" height="6" rx="3" fill="#c9ced3"/>
+</svg>
