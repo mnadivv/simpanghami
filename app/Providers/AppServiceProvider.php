@@ -14,8 +14,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $host = request()->getHost();
-        if (str_contains($host, 'ngrok') || str_contains($host, 'trycloudflare')) {
+        if ($this->app->environment('production')) {
             URL::forceScheme('https');
         }
     }
